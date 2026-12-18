@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent.parent
 ICON = str(ROOT / "src" / "youtube" / "assets" / "icon.ico")
 NAME = "baixatube"
 EXE = "baixatube.exe"
-VERSION = "1.0.3"  # aumente a cada nova versão, para o MSI atualizar a anterior
 UPGRADE_CODE = "{6F1B7C2E-9A43-4D8B-B5E1-3C7A2F9D4E10}"  # nunca mude
 
 # Atalhos no menu Iniciar e na área de trabalho.
@@ -28,6 +27,9 @@ sys.path.insert(0, str(ROOT / "src"))
 # Fora da raiz, o pyproject.toml não se sobrepõe ao nome e à versão definidos aqui.
 os.chdir(ROOT / "instalador")
 
+# A versão fica em src/youtube/__init__.py; aumente-a para o MSI atualizar a anterior.
+from youtube import __version__ as VERSION  # noqa: E402
+
 setup(
     name=NAME,
     version=VERSION,
@@ -39,7 +41,7 @@ setup(
             "packages": [
                 "youtube", "yt_dlp", "yt_dlp_ejs", "customtkinter", "darkdetect",
                 "imageio_ffmpeg", "certifi", "websockets", "mutagen", "Cryptodome",
-                "brotli", "requests", "urllib3",
+                "brotli", "requests", "urllib3", "PIL",
             ],
             # Pacotes como arquivos soltos: as imagens, o FFmpeg e os scripts precisam disso.
             "zip_include_packages": [],

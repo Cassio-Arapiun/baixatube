@@ -14,6 +14,9 @@ def self_test(folder: str) -> None:
     lines = []
     try:
         lines.append(f"analise: {downloader.fetch_info(url)}")
+        found = downloader.search("me at the zoo", limit=3)
+        image = downloader.fetch_thumbnail(found[0].thumbnail)
+        lines.append(f"pesquisa: {len(found)} resultados, miniatura {image.size}")
         for audio in (False, True):
             request = downloader.DownloadRequest(url, out, audio_only=audio)
             lines.append(f"codigo: {downloader.download(request)}")

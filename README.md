@@ -4,6 +4,18 @@ Interface gráfica em Python ([CustomTkinter](https://customtkinter.tomschimansk
 sobre o [yt-dlp](https://github.com/yt-dlp/yt-dlp), com tema claro/escuro e layout
 que se adapta à largura da janela.
 
+## Baixar e instalar
+
+Pegue o instalador `.msi` na página de
+[Releases](https://github.com/Cassio-Arapiun/baixatube/releases) (Windows 10 ou 11, 64 bits).
+
+## Recursos
+
+- Pesquisa por nome ou link colado, com miniaturas.
+- Vídeo (mp4, mkv, webm) e áudio (mp3, m4a, opus, flac, wav).
+- Playlists em uma pasta própria, com o progresso de cada vídeo.
+- Aviso quando o arquivo já foi baixado.
+
 ## Como usar
 
 Dê dois cliques em `iniciar.bat` (depois de preparar o ambiente, veja
@@ -15,6 +27,7 @@ e ícone) ficam em `src/youtube/assets/`; trocar uma original não as atualiza s
 Depois de abrir:
 
 1. Cole o link e, se quiser, clique em **Analisar** para ver as qualidades daquele vídeo.
+   Ou digite o nome do vídeo e escolha um dos resultados da pesquisa.
 2. Escolha **Vídeo** ou **Somente áudio**, o formato e a qualidade ou taxa.
 3. Escolha a pasta e clique em **Baixar**.
 
