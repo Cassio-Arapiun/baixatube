@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ICON = str(ROOT / "src" / "youtube" / "assets" / "icon.ico")
 NAME = "YouTube Downloader"
 EXE = "YouTubeDownloader.exe"
-VERSION = "1.0.1"  # aumente a cada nova versão, para o MSI atualizar a anterior
+VERSION = "1.0.2"  # aumente a cada nova versão, para o MSI atualizar a anterior
 UPGRADE_CODE = "{6F1B7C2E-9A43-4D8B-B5E1-3C7A2F9D4E10}"  # nunca mude
 
 # Atalhos no menu Iniciar e na área de trabalho.

@@ -19,7 +19,8 @@ dist/
 *.lnk
 
 # Arte original de alta resolução (ignorada por enquanto)
-logo.png
+carregamento.png
+icon.png
 
 # Variáveis de ambiente e segredos
 .env
