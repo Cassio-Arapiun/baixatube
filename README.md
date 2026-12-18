@@ -1,4 +1,4 @@
-# Downloader de vídeos do YouTube
+# baixatube — download de vídeos do YouTube
 
 Interface gráfica em Python ([CustomTkinter](https://customtkinter.tomschimansky.com))
 sobre o [yt-dlp](https://github.com/yt-dlp/yt-dlp), com tema claro/escuro e layout

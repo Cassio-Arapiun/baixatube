@@ -4,7 +4,7 @@ import sys
 
 
 def self_test(folder: str) -> None:
-    """Diagnóstico: YouTubeDownloader.exe --autoteste PASTA baixa um vídeo curto."""
+    """Diagnóstico: baixatube.exe --autoteste PASTA baixa um vídeo curto."""
     from pathlib import Path
 
     from youtube import downloader

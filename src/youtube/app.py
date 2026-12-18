@@ -74,7 +74,7 @@ class App(ctk.CTkFrame):
         self.header.grid(row=0, column=0, sticky="ew", padx=20, pady=(16, 8))
         self.header.columnconfigure(0, weight=1)
         self.title_label = ctk.CTkLabel(
-            self.header, text="▶  YouTube Downloader", font=self._font(22, "bold")
+            self.header, text="▶  baixatube", font=self._font(22, "bold")
         )
         self.title_label.grid(row=0, column=0, sticky="w")
         self.theme_button = self._segmented(self.header, list(THEMES), command=self._set_theme)
@@ -459,10 +459,10 @@ def main(splash: Splash | None = None) -> None:
         splash.close()  # fecha antes de criar a janela principal
     if sys.platform == "win32":
         # Faz a barra de tarefas usar o nosso ícone, e não o do Python.
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("youtube.downloader")
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("baixatube")
     ctk.set_appearance_mode("system")
     root = ctk.CTk(fg_color=BACKGROUND)
-    root.title("YouTube Downloader")
+    root.title("baixatube")
     icon = str(ASSETS / "icon.ico")
     root.iconbitmap(icon)  # também impede o CustomTkinter de pôr o ícone dele
     root.iconbitmap(default=icon)  # caixas de diálogo
