@@ -9,8 +9,8 @@ que se adapta à largura da janela.
 Dê dois cliques em `iniciar.bat` (depois de preparar o ambiente, veja
 [Instalação](#instalação-em-outro-computador)).
 
-A tela de abertura e o ícone ficam em `src/youtube/assets/` e foram gerados a partir de
-`carregamento.png` e `icon.png`. Trocar essas imagens não os atualiza sozinho.
+As imagens originais ficam em `assets/`. As versões usadas pelo programa (tela de abertura
+e ícone) ficam em `src/youtube/assets/`; trocar uma original não as atualiza sozinho.
 
 Depois de abrir:
 

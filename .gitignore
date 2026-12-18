@@ -18,10 +18,6 @@ dist/
 # Atalhos locais do Windows (guardam caminhos fixos da máquina)
 *.lnk
 
-# Arte original de alta resolução (ignorada por enquanto)
-carregamento.png
-icon.png
-
 # Variáveis de ambiente e segredos
 .env
 .env.*
