@@ -102,6 +102,16 @@ def _refuse_playlist(info: dict, *, incomplete: bool = False) -> None:
         )
 
 
+class _ResolutionName(yt_dlp.postprocessor.PostProcessor):
+    """Põe no nome do arquivo a mesma resolução do menu (o menor lado)."""
+
+    def run(self, info: dict) -> tuple[list, dict]:
+        sides = [s for s in (info.get("width"), info.get("height")) if s]
+        if sides:
+            info["short_side"] = min(sides)
+        return [], info
+
+
 def build_options(request: DownloadRequest) -> dict:
     options = _base_options() | {
         "noplaylist": not request.playlist,
@@ -146,7 +156,7 @@ def build_options(request: DownloadRequest) -> dict:
             {"key": "FFmpegVideoRemuxer", "preferedformat": container}  # grafia do yt-dlp
         ]
     options["merge_output_format"] = container
-    options["outtmpl"] = "%(title).150B [%(id)s] %(height)sp.%(ext)s"
+    options["outtmpl"] = "%(title).150B [%(id)s] %(short_side)sp.%(ext)s"
     return options
 
 
@@ -163,4 +173,6 @@ def download(
     if on_postprocess:
         options["postprocessor_hooks"] = [on_postprocess]
     with yt_dlp.YoutubeDL(options) as ydl:
+        # "video": já com o formato escolhido e antes de o nome ser montado.
+        ydl.add_post_processor(_ResolutionName(), when="video")
         return ydl.download([request.url])

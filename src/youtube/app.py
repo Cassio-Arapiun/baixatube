@@ -412,7 +412,10 @@ class App(ctk.CTkFrame):
                     self._reset_qualities()
                 else:
                     self._set_qualities(info.qualities)
-                self.status.set("Pronto para baixar.")
+                if info.is_playlist and not self.playlist.get():
+                    self.status.set("Para baixar, marque “Baixar playlist inteira”.")
+                else:
+                    self.status.set("Pronto para baixar.")
             elif kind == "done":
                 code, folder = data
                 self._set_busy(False)
