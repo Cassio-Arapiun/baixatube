@@ -81,3 +81,18 @@ Windows 10 ou 11 de 64 bits, instalando só para o usuário atual (sem senha de 
 - O yt-dlp fica congelado no instalador. Se o YouTube mudar e os downloads falharem,
   atualize o yt-dlp, aumente a versão, gere outro MSI e reinstale.
 - O FFmpeg incluído é GPL: ao distribuir o instalador, respeite essa licença.
+
+## Como contribuir
+
+1. Faça um fork e crie uma branch para a sua mudança.
+2. Teste rodando o programa (`iniciar.bat` ou `uv run youtube`).
+3. Abra um pull request explicando o que mudou e por quê.
+
+Problemas e sugestões podem ser registrados nas
+[issues](https://github.com/Cassio-Arapiun/baixatube/issues).
+
+## Licença
+
+[MIT](LICENSE) © 2026 Cássio Arapiun. As contribuições enviadas entram sob a mesma licença.
+
+O FFmpeg incluído no instalador tem licença própria (GPL).
