@@ -1,0 +1,33 @@
+# Ambiente virtual Python
+.venv/
+venv/
+
+# Cache e metadados Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Builds e instaladores gerados (cx_Freeze / MSI)
+build/
+dist/
+
+# Atalhos locais do Windows (guardam caminhos fixos da máquina)
+*.lnk
+
+# Arte original de alta resolução (ignorada por enquanto)
+logo.png
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Arquivos de sistema e editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
