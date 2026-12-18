@@ -89,6 +89,19 @@ def fetch_info(url: str, playlist: bool = False) -> VideoInfo:
     )
 
 
+def _refuse_playlist(info: dict, *, incomplete: bool = False) -> None:
+    """Filtro do yt-dlp usado quando a playlist inteira não foi pedida.
+
+    O "noplaylist" só vale para links de vídeo que também citam uma playlist;
+    links de playlist ou canal baixariam tudo.
+    """
+    if info.get("playlist_index"):
+        raise ValueError(
+            "Este link é de uma playlist ou canal. Para baixar tudo, "
+            "marque “Baixar playlist inteira”."
+        )
+
+
 def build_options(request: DownloadRequest) -> dict:
     options = _base_options() | {
         "noplaylist": not request.playlist,
@@ -97,6 +110,8 @@ def build_options(request: DownloadRequest) -> dict:
         # Em playlists, um vídeo indisponível não interrompe os demais.
         "ignoreerrors": "only_download" if request.playlist else False,
     }
+    if not request.playlist:
+        options["match_filter"] = _refuse_playlist
 
     if request.audio_only:
         codec = request.audio_format

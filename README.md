@@ -6,8 +6,8 @@ que se adapta à largura da janela.
 
 ## Como usar
 
-Dê dois cliques no atalho **YouTube Downloader** (ou em `iniciar.bat`). O atalho guarda
-o caminho completo da pasta: se ela mudar de lugar, use o `iniciar.bat`.
+Dê dois cliques em `iniciar.bat` (depois de preparar o ambiente, veja
+[Instalação](#instalação-em-outro-computador)).
 
 A tela de abertura e o ícone ficam em `src/youtube/assets/` e foram gerados a partir do
 `logo.png`. Trocar o `logo.png` não os atualiza sozinho.
